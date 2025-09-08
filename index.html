@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>📋 Job Application Tracker</h1>
+    <p class="muted">Track your applications, filter by status, and export to CSV. Data is saved in your browser (localStorage).</p>
+  </header>
+
+  <main class="container">
+    <!-- Stats -->
+    <section class="stats">
+      <div class="card">
+        <div class="label">Total</div>
+        <div id="stat-total" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Applied</div>
+        <div id="stat-applied" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Interviewing</div>
+        <div id="stat-interviewing" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Offer</div>
+        <div id="stat-offer" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Rejected</div>
+        <div id="stat-rejected" class="value">0</div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <input type="search" id="search" placeholder="Search company or role..." />
+      <select id="filter-status" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="Applied">Applied</option>
+        <option value="Interviewing">Interviewing</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <select id="sort-by" aria-label="Sort by">
+        <option value="date_desc">Sort: Date (new → old)</option>
+        <option value="date_asc">Sort: Date (old → new)</option>
+        <option value="company_asc">Sort: Company (A → Z)</option>
+        <option value="company_desc">Sort: Company (Z → A)</option>
+        <option value="status_asc">Sort: Status (A → Z)</option>
+        <option value="status_desc">Sort: Status (Z → A)</option>
+      </select>
+      <div class="spacer"></div>
+      <button id="export-csv" class="btn">⬇️ Export CSV</button>
+      <button id="clear-all" class="btn danger">🗑️ Clear All</button>
+    </section>
+
+    <!-- Form -->
+    <section class="card form-card">
+      <h2 id="form-title">Add Application</h2>
+      <form id="app-form" autocomplete="off">
+        <div class="grid">
+          <label>
+            <span>Company</span>
+            <input type="text" id="company" required placeholder="e.g., TCS" />
+          </label>
+          <label>
+            <span>Role</span>
+            <input type="text" id="role" required placeholder="e.g., Junior Developer" />
+          </label>
+          <label>
+            <span>Date</span>
+            <input type="date" id="date" required />
+          </label>
+          <label>
+            <span>Status</span>
+            <select id="status" required>
+              <option value="Applied">Applied</option>
+              <option value="Interviewing">Interviewing</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+        </div>
+        <label class="full">
+          <span>Notes</span>
+          <textarea id="notes" rows="3" placeholder="Optional notes..."></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="submit-btn">Add</button>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+          <button type="button" class="btn muted" id="seed-btn" title="Add sample entries">✨ Seed Sample</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Table -->
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr>
+              <td colspan="6" class="empty">No applications yet. Add one above!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Made with ❤️ using HTML, CSS, and JavaScript. Data stays in your browser.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
